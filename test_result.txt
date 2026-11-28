@@ -1,0 +1,11 @@
+Creating test database for alias 'default'...
+.........C:\Users\VIT\Desktop\kwari_market\venv\Lib\site-packages\rest_framework\pagination.py:198: UnorderedObjectListWarning: Pagination may yield inconsistent results with an unordered object_list: <class 'orders.models.PurchaseRequest'> QuerySet.
+  paginator = self.django_paginator_class(queryset, page_size)
+.............................................
+----------------------------------------------------------------------
+Ran 54 tests in 340.496s
+
+OK
+Destroying test database for alias 'default'...
+Found 54 test(s).
+System check identified no issues (0 silenced).

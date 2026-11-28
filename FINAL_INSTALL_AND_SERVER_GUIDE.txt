@@ -1,0 +1,31 @@
+AIMPI KWARI BMS — INTEGRATED SOURCE WITH SUPERUSER DASHBOARD
+
+This is the integrated source package, not a database backup. It contains the original project source, Deliveries 1–3, the superuser dashboard, and the request ordering fix.
+
+IMPORTANT: the builder has verified ZIP contents and Python syntax only. It has NOT run Django checks or the full test suite. Test before relying on it.
+
+INSTALL SAFELY (Windows)
+1. Stop the server with Ctrl+C.
+2. Keep a backup of your current project. Do not delete the original.
+3. Extract this ZIP to a NEW folder.
+4. Copy your existing db.sqlite3, .env, and media folder into the new folder only if you intend to reuse that data/configuration. Never overwrite a newer database or .env with an older copy.
+5. Open Command Prompt in the new folder (the one containing manage.py).
+6. Create and activate a virtual environment: python -m venv venv then venv\Scripts\activate
+7. Install dependencies: python -m pip install -r requirements.txt
+8. Run: python manage.py check
+9. Run: python manage.py migrate
+10. Run: python manage.py makemigrations --check --dry-run
+11. Run: python manage.py test
+12. If checks pass, run: python manage.py runserver
+13. Sign in with a Django superuser and open http://127.0.0.1:8000/platform/
+
+SUPERUSER DASHBOARD
+Custom dashboard route: /platform/; built-in Django admin remains at /admin/. Dashboard sections: Overview, Shops, Trials and Subscriptions, Plans and Prices, Customer Requests and Sales, Users and Staff, History and Audit. It includes AIMPI / Engineer Aminu branding, navy/blue-black/black/white palette, green/amber/red status indicators, subtle web-line background, responsive layout, and light/dark theme switch.
+
+SERVER USERS / DATA
+The dashboard reads users, shops, requests, sales, plans, and subscriptions from the Django database configured by config/settings.py. If deployed to the same server/database as your existing users, it will use those records automatically. It does NOT connect to a separate server or database automatically. To use the live server's users, deploy this source to that server and configure the same database/environment variables; do not copy production secrets into a public ZIP.
+
+If /platform/ still returns 404 after updating, stop any old runserver with Ctrl+C, confirm Command Prompt is in this extracted folder (the one containing manage.py), restart python manage.py runserver, and check the URL. A running server started from a different project folder will not use this folder's config/urls.py.
+
+SUBSCRIPTION SAFETY
+SUBSCRIPTIONS_ENFORCED defaults to False. Configure trials/plans for existing shops and test the rollout before enabling enforcement. Only mark a paid subscription as paid after verifying payment. Automatic daily email reminders require email configuration and a scheduled task (for example Windows Task Scheduler).

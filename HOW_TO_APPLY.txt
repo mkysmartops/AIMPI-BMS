@@ -1,0 +1,31 @@
+CUSTOMER REQUESTS - STAGE 2 (negotiation and quotations) - how to apply (Windows)
+
+Apply AFTER Stage 1 (Kwari_Requests_Stage1.zip). Copy db.sqlite3 somewhere safe first.
+
+1. Stop the server (Ctrl+C).
+2. Unzip this file. Select ALL the folders and files inside the unzipped folder
+   (accounts, frontend, orders, shops) and copy them into the kwari_market folder that has manage.py.
+   Choose "Replace the files in the destination". Do NOT paste into kwari_market\kwari_market.
+3. venv\Scripts\activate
+4. python manage.py migrate         (two new migrations: shops 0003 and orders 0002)
+5. python manage.py makemigrations  (it should say "No changes detected")
+6. python manage.py test > test_result.txt 2>&1
+   Open test_result.txt. The last lines should say OK. Expected: 54 tests (42 before + 12 new).
+   If it says FAILED, upload test_result.txt here.
+7. python manage.py runserver, open the dashboard and press Ctrl+F5.
+
+HOW TO TRY IT
+  a. Send a request from the public form (Stage 1), or use one you already have.
+  b. Dashboard -> Requests -> open the request.
+  c. "Change the offer": set the unit price to 7500 and save. The "Offer" card shows the original price,
+     the price reduction, the total discount and the final amount. The History shows every change.
+  d. Add an extra discount and a delivery charge. For the charge choose Delivery, Packaging or Other
+     (Other asks you to specify).
+  e. "Create quotation" saves version 1. Open it with "View / print". Change the offer and create
+     again to get version 2. Version 1 never changes.
+  f. After a quotation, "Customer accepted" records the agreement. It is not a payment.
+  g. Staff: Staff tab -> Shop profile -> "Staff discount limit (%)" (default 5). Tick "Negotiate requests"
+     for a staff member. Staff cannot go above the limit or below your cost price.
+
+NOTHING CHANGES in stock, sales, customers or reports in this stage. Converting an accepted request into
+a sale (with a stock check) comes in Stage 3.
